@@ -1,0 +1,14 @@
+* { box-sizing: border-box; border-width: 0; }
+body { margin: 0; background: #f6f4eb; color: #1b211f; font-family: 'DM Sans', sans-serif; }
+p, h1 { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid #a12f1a; outline-offset: -2px; }
+.layout { margin-inline: auto; overflow: clip; }
+.mobile { display: none !important; }
+@media (max-width: 699px) {
+  .desktop { display: none !important; }
+  .mobile { display: var(--mobile-display, block) !important; }
+}
+[hidden] { display: none !important; }
+[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #d7e690; }
+[role="button"]:focus-visible { outline: 2px solid #b5351d; outline-offset: 2px; }
