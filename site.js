@@ -74,3 +74,28 @@ for (const toggle of document.querySelectorAll('[data-name^="Toggle "]')) {
     if (section) section.style.minHeight = parseFloat(section.style.minHeight) + delta + 'px';
   });
 }
+
+// Reveal project cards once, as they reach the viewport. All content starts visible.
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const reveals = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (!motion.matches) continue;
+      const reveal = entry.target.animate(
+        [{ opacity: 0.6, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' }
+      );
+      reveals.add(reveal);
+      reveal.finished.catch(() => {}).finally(() => reveals.delete(reveal));
+    }
+  }, { threshold: 0.12 });
+  for (const card of document.querySelectorAll('.layout > a[data-name], a[data-name^="Case study:"]')) {
+    observer.observe(card);
+  }
+  motion.addEventListener('change', () => {
+    if (!motion.matches) for (const reveal of reveals) reveal.cancel();
+  });
+}

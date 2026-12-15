@@ -1,5 +1,39 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Akash S. — Developer and designer at NIT Puducherry. Explore selected work, research, and design."><title>Overview · Akash S.</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head><body><main>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Akash S. — Developer and designer at NIT Puducherry. Explore selected work, research, and design."><title>Overview · Akash S.</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="site.css"><script defer src="site.js"></script></head><body>
+<div class="portfolio-intro" hidden aria-hidden="true">
+  <div class="intro-signature">
+    <span class="intro-role">Developer / Designer</span>
+    <strong>Akash S<span>.</span></strong>
+    <i class="intro-rule"></i>
+  </div>
+</div>
+<script>
+  // Start before the homepage paints. Visiting project pages never repeats the intro.
+  (() => {
+    const screen = document.querySelector('.portfolio-intro');
+    const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+    if (!motion.matches || location.hash) return;
+    try {
+      if (sessionStorage.getItem('portfolio-intro-seen')) return;
+      sessionStorage.setItem('portfolio-intro-seen', '1');
+    } catch { return; }
+    function finish() {
+      screen.hidden = true;
+      window.removeEventListener('keydown', finish);
+      window.removeEventListener('pointerdown', finish);
+      motion.removeEventListener('change', finish);
+    }
+    screen.hidden = false;
+    screen.addEventListener('animationend', event => {
+      if (event.target === screen) finish();
+    });
+    window.addEventListener('keydown', finish);
+    window.addEventListener('pointerdown', finish);
+    motion.addEventListener('change', finish);
+    window.setTimeout(finish, 1500);
+  })();
+</script>
+<main>
 <div data-node-id="1:2" data-name="Desktop / Overview" style="background-color:#f6f4eb;position:relative;width:100%;height:100%;;width:1200px;min-height:3321px;height:auto" class="layout desktop">
       <h1 data-node-id="1:81" style="overflow-wrap:break-word;position:absolute;font-family:'Space Grotesk';font-weight:700;line-height:normal;left:56px;color:#1b211f;font-size:49px;top:602px;letter-spacing:-1.96px;width:1088px;">Selected work</h1>
       <a data-node-id="1:82" data-name="Campus Connect" style="overflow-wrap:break-word;position:absolute;background-color:#cedfd2;display:block;cursor:pointer;height:222px;line-height:normal;left:56px;overflow:clip;text-align:left;top:683px;width:353.333px;" href="campus-connect.html">
