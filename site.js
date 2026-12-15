@@ -99,3 +99,54 @@ if ('IntersectionObserver' in window && Element.prototype.animate) {
     if (!motion.matches) for (const reveal of reveals) reveal.cancel();
   });
 }
+
+// Keep the direct email option usable when the form provider is unavailable.
+for (const form of document.querySelectorAll('.message-form')) {
+  const draft = form.querySelector('.email-draft');
+  if (!draft) continue;
+  const recipient = draft.getAttribute('href');
+  function updateDraft() {
+    const { name, email, message } = Object.fromEntries(new FormData(form));
+    const subject = name.trim() ? 'Portfolio inquiry from ' + name.trim() : 'Portfolio inquiry';
+    const body = [message.trim(), name.trim(), email.trim()].filter(Boolean).join('\n\n');
+    draft.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  form.addEventListener('input', updateDraft);
+  draft.addEventListener('click', updateDraft);
+}
+
+for (const form of document.querySelectorAll('.message-form')) {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    const status = form.querySelector('.send-status');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    const endpoint = new URL(form.action);
+    endpoint.pathname = '/ajax' + endpoint.pathname;
+    const payload = Object.fromEntries(new FormData(form));
+    const confirmation = payload._next;
+    delete payload._next;
+    button.disabled = true;
+    status.hidden = false;
+    status.textContent = 'Sending…';
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('Provider unavailable');
+      const result = await response.json();
+      if (String(result.success) !== 'true') throw new Error('Submission unconfirmed');
+      location.assign(confirmation);
+    } catch {
+      status.textContent = 'Delivery couldn’t be confirmed. Your message is still here. Choose “Open in email app” to send it directly.';
+    } finally {
+      clearTimeout(timeout);
+      button.disabled = false;
+    }
+  });
+}

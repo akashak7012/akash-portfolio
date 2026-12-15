@@ -163,3 +163,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a12f1a; outline-offs
   background: #1b211f;
 }
 .message-form :focus-visible { outline: 2px solid #a12f1a; outline-offset: 2px; }
+
+.send-options { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+.email-draft { font: 400 13px/1.4 'IBM Plex Mono', monospace; color: #a12f1a; text-decoration: underline; text-underline-offset: .2em; }
+.send-status { font: 400 15px/1.45 'DM Sans', sans-serif; }
+.message-form button:disabled { opacity: .65; cursor: wait; }
