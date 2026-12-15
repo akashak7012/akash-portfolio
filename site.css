@@ -110,3 +110,56 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a12f1a; outline-offs
 @media (prefers-reduced-motion: reduce) {
   .portfolio-intro { display: none; }
 }
+
+/* The title clears the page like a line sliding under a printing mask. */
+@keyframes title-enter {
+  from { clip-path: inset(0 0 100% 0); translate: 0 .18em; }
+  to { clip-path: inset(0); translate: 0 0; }
+}
+@keyframes title-exit {
+  to { clip-path: inset(0 0 0 100%); transform: translateX(.1em); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .layout h1, [data-name="Hero headline"] > p {
+    animation: title-enter 460ms cubic-bezier(.16,1,.3,1) both;
+  }
+  [data-name="Hero headline"] > p:nth-child(2) { animation-delay: 100ms; }
+  .layout h1 { view-transition-name: page-title; }
+  .layout:has([data-name="Hero headline"]) h1 { view-transition-name: none; }
+  [data-name="Hero headline"] { view-transition-name: page-title; }
+  ::view-transition-group(page-title) { animation-duration: 200ms; }
+  ::view-transition-old(page-title) { animation: title-exit 150ms ease-in both; }
+  ::view-transition-new(page-title) { animation: title-enter 270ms 70ms ease-out both; }
+}
+
+.message-form {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 16px;
+  padding: 24px;
+  color: #1b211f;
+  background: #e9ebe1;
+  border: 1px solid #c4c8b9;
+}
+.mobile .message-form { width: 100%; padding: 16px; }
+.message-form h2 { margin: 0; font: 700 30px/1.1 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+.message-form label { display: grid; gap: 6px; font: 700 14px/1.3 'DM Sans', sans-serif; }
+.message-form input:not([hidden]), .message-form textarea {
+  width: 100%;
+  padding: 11px 12px;
+  font: 400 16px/1.4 'DM Sans', sans-serif;
+  background: #fffcf5;
+  border: 1px solid #c4c8b9;
+  color: inherit;
+}
+.message-form textarea { resize: vertical; }
+.message-form button {
+  justify-self: start;
+  cursor: pointer;
+  padding: 13px 17px;
+  font: 400 13px/1.3 'IBM Plex Mono', monospace;
+  color: #f6f4eb;
+  background: #1b211f;
+}
+.message-form :focus-visible { outline: 2px solid #a12f1a; outline-offset: 2px; }
