@@ -12,3 +12,41 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a12f1a; outline-offs
 [hidden] { display: none !important; }
 [aria-pressed="true"] { box-shadow: inset 0 0 0 2px #d7e690; }
 [role="button"]:focus-visible { outline: 2px solid #b5351d; outline-offset: 2px; }
+
+/* Small movements follow the reading order and leave the frame geometry intact. */
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-name="Hero headline"],
+  [data-name="Page introduction"],
+  [data-name="About hero"],
+  [data-name="Project introduction"],
+  [data-name="Field notes masthead"] {
+    animation: arrive 360ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  [data-name="Portrait figure"] {
+    animation: arrive 440ms 70ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  [data-name="Demo readout"] > :not([hidden]),
+  [data-name="Equation explanation"]:not([hidden]) {
+    animation: arrive 180ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  nav a, [data-name="Hero actions"] a,
+  .layout > a[data-name], a[data-name^="Case study:"] {
+    transition: transform 160ms ease-out;
+  }
+  nav a:hover, [data-name="Hero actions"] a:hover {
+    transform: translateY(-1px);
+  }
+  .layout > a[data-name]:hover, a[data-name^="Case study:"]:hover {
+    transform: translateY(-2px);
+  }
+  .layout > a[data-name] img { transition: transform 260ms ease-out; }
+  .layout > a[data-name]:hover img { transform: scale(1.025); }
+}
